@@ -1,0 +1,2 @@
+#!/bin/sh
+exec python scripts/comprobar_privacidad.py

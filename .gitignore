@@ -1,0 +1,21 @@
+# Los planes con datos reales nunca entran en este repositorio.
+*.xlsx
+*.xls
+*.csv
+*.pdf
+*.json
+plan_ahorro*.html
+handoff.md
+terminos_privados.txt
+!docs/plantillas/plan_ahorro_individual.xlsx
+!docs/plantillas/plan_ahorro_conjunto.xlsx
+__pycache__/
+
+# Android: compilados y claves de firma
+build/
+.gradle/
+local.properties
+*.apk
+*.jks
+*.keystore
+*.p12
