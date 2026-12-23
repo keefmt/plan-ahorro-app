@@ -20,13 +20,13 @@ Muestra en la pantalla de inicio lo que te queda del mes y un botón para apunta
 
 Las cifras son inventadas.
 
-| Resumen | Gastos | Seguimiento |
+| Inicio | Gastos | Apuntar |
 |---|---|---|
-| <img src="docs/capturas/resumen.png" width="240" alt="Resumen con la fecha prevista y el reparto mensual"> | <img src="docs/capturas/gastos.png" width="240" alt="Gráfico de los gastos más altos"> | <img src="docs/capturas/seguimiento.png" width="240" alt="Ahorro real frente al previsto"> |
+| <img src="docs/capturas/resumen.png" width="240" alt="Inicio con la fecha prevista, lo que queda del mes y el reparto"> | <img src="docs/capturas/gastos.png" width="240" alt="Lo que queda en cada categoría y los gastos apuntados"> | <img src="docs/capturas/apuntar.png" width="240" alt="Hoja para apuntar un gasto con la categoría ya marcada"> |
 
-| Apuntar gastos | Datos | Plan para dos |
+| Ahorro | Plan | Plan para dos |
 |---|---|---|
-| <img src="docs/capturas/apuntar.png" width="240" alt="Lo que queda del mes y el gasto por categoría"> | <img src="docs/capturas/datos.png" width="240" alt="Campos del sueldo y del piso"> | <img src="docs/capturas/conjunto.png" width="240" alt="Resumen del plan para dos personas"> |
+| <img src="docs/capturas/seguimiento.png" width="240" alt="Ahorro real de cada mes frente al previsto"> | <img src="docs/capturas/datos.png" width="240" alt="Ahorro al mes y lo que necesitas"> | <img src="docs/capturas/conjunto.png" width="240" alt="Resumen del plan para dos personas"> |
 
 ## Otras formas de usarlo
 
@@ -39,7 +39,5 @@ Las cifras son inventadas.
 
 - Las plantillas están a cero. Este repositorio solo sirve para descargar la app y no contiene datos personales.
 - Lo que escribes se guarda en tu navegador y no se envía a ningún servidor.
-- Si borras los datos del navegador, los pierdes. Descarga una copia desde **Datos → Guardar** y recupérala con **Cargar una copia**.
+- Si borras los datos del navegador, los pierdes. Descarga una copia desde el menú ⋮ y recupérala con **Cargar una copia**.
 - Esa copia sí contiene tus datos: no la subas a sitios públicos.
-
-Los cálculos son orientativos: no incluyen intereses ni son asesoramiento financiero.
