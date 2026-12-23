@@ -41,3 +41,5 @@ Las cifras son inventadas.
 - Lo que escribes se guarda en tu navegador y no se envía a ningún servidor.
 - Si borras los datos del navegador, los pierdes. Descarga una copia desde el menú ⋮ y recupérala con **Cargar una copia**.
 - Esa copia sí contiene tus datos: no la subas a sitios públicos.
+
+Los cálculos son orientativos: no incluyen intereses ni son asesoramiento financiero.
