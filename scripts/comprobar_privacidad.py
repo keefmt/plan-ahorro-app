@@ -28,7 +28,7 @@ def revisar_html(nombre, texto):
     ceros = [d["mes"], d["pre"], d["t"]] + [g[2] for g in d["g"]]
     for campo in ("ing", "aho"):
         ceros += d[campo] if isinstance(d[campo], list) else [d[campo]]
-    if any(ceros) or d["s"] or d.get("m") or d.get("r") or d["nom"] not in ("", ["Persona 1", "Persona 2"]):
+    if any(ceros) or d["s"] or d.get("m") or d.get("r") or d.get("a") or d["nom"] not in ("", ["Persona 1", "Persona 2"]):
         fallos.append(f"{nombre}: la plantilla contiene datos")
 
 

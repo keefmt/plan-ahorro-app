@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Plan de ahorro conjunto</title>
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="iconos/icono-192.png"><meta name="theme-color" content="#f2f5fa" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0c1219" media="(prefers-color-scheme:dark)">
 <style>
@@ -108,13 +108,13 @@ let abiertoS='';
 function baja(t,n,tipo){const u=URL.createObjectURL(new Blob([t],{type:tipo})),a=el('a',{href:u,download:n});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),9e3)}
 function conDatos(){const j=JSON.stringify(d).replace(/</g,'\\u003c');return SRC.replace(/(<script id="datos"[^>]*>)[\s\S]*?(<\/script>)/,(_,a,b)=>a+j+b)}
 function copia(){guardar();baja(conDatos(),`plan_ahorro_conjunto_${new Date().toLocaleDateString('sv')}.html`,'text/html')}
-async function cargar(e){const f=e.target.files[0];if(!f)return;try{const t=await f.text(),m=t.match(/<script id="datos"[^>]*>([\s\S]*?)<\/script>/),x=JSON.parse(m?m[1]:t);
+async function cargar(e){const f=e.target.files[0];if(!f)return;try{if(f.size>5e6)throw 0;const t=await f.text(),m=t.match(/<script id="datos"[^>]*>([\s\S]*?)<\/script>/),x=JSON.parse(m?m[1]:t);
 if(!Array.isArray(x.g)||Array.isArray(x.ing)!==Array.isArray(d.ing))throw 0;if(!confirm('¿Sustituir los datos actuales por los de esta copia?'))return;
-const N=v=>{v=Number(v);return isFinite(v)&&v>=0?v:0},Q={'Tú':'Persona 1','Pareja':'Persona 2'},o={...d,...x};
+const N=v=>{v=Number(v);return v>=0&&v<=1e15?v:0},Q={'Tú':'Persona 1','Pareja':'Persona 2'},o={...d,...x};
 for(const k of Object.keys(d))if(typeof d[k]==='number')o[k]=N(o[k]);else if(k==='ing'||k==='pag'||k==='aho')o[k]=[N(o[k][0]),N(o[k][1])];
 o.g=x.g.map(g=>[String(g[0]),CAT.includes(g[1])?g[1]:CAT[4],N(g[2]),g[3]in FR?g[3]:'Mensual',Array.isArray(d.ing)?(['Persona 1','Persona 2'].includes(Q[g[4]]||g[4])?Q[g[4]]||g[4]:'Común'):N(g[4]),g[5]?1:0]);
-if(!/^\d{4}-\d\d$/.test(o.ini))o.ini=d.ini;o.s=x.s&&typeof x.s==='object'?x.s:{};d=o;abierto=-1;cambio(true);alert('Copia cargada.')}catch(_){alert('Ese archivo no es una copia válida de este plan.')}finally{e.target.value=''}}
-function csv(){const c=calc(),q=x=>typeof x==='number'?String(Math.round(x*100)/100).replace('.',','):'"'+String(x).replace(/^([=+\-@])/,"'$1").replace(/"/g,'""')+'"',r=[['Concepto','Categoría','Importe','Frecuencia','Quién paga','Equivale al mes','Origen'],...d.g.map(g=>[...g.slice(0,5),c.m(g),g[5]?'Estimación':'Dato']),[],['Mes','Ahorro real: '+d.nom[0],'Ahorro real: '+d.nom[1]],...Object.keys(d.s).sort().map(k=>[k,d.s[k][0]??'',d.s[k][1]??''])];baja('\ufeff'+r.map(x=>x.map(q).join(';')).join('\r\n'),'plan_ahorro_conjunto.csv','text/csv')}
+if(!/^20\d\d-(0[1-9]|1[0-2])$/.test(o.ini))o.ini=d.ini;o.nom=[0,1].map(i=>typeof o.nom?.[i]==='string'?o.nom[i].slice(0,80):d.nom[i]);const V=v=>typeof v==='number'?N(v):null;o.s=Object.fromEntries(Object.entries(x.s||{}).filter(([k,v])=>/^\d{4}-(0[1-9]|1[0-2])$/.test(k)&&Array.isArray(v)).map(([k,v])=>[k,[V(v[0]),V(v[1])]]));d=o;abierto=-1;cambio(true);alert('Copia cargada.')}catch(_){alert('Ese archivo no es una copia válida de este plan.')}finally{e.target.value=''}}
+function csv(){const c=calc(),q=x=>typeof x==='number'?String(Math.round(x*100)/100).replace('.',','):'"'+String(x).replace(/^([=+\-@\t\r])/,"'$1").replace(/"/g,'""')+'"',r=[['Concepto','Categoría','Importe','Frecuencia','Quién paga','Equivale al mes','Origen'],...d.g.map(g=>[...g.slice(0,5),c.m(g),g[5]?'Estimación':'Dato']),[],['Mes','Ahorro real: '+d.nom[0],'Ahorro real: '+d.nom[1]],...Object.keys(d.s).sort().map(k=>[k,d.s[k][0]??'',d.s[k][1]??''])];baja('\ufeff'+r.map(x=>x.map(q).join(';')).join('\r\n'),'plan_ahorro_conjunto.csv','text/csv')}
 const tabs=[['resumen','Resumen'],['gastos','Gastos'],['datosv','Datos'],['seguir','Seguimiento']];
 document.querySelector('nav').append(...tabs.map(([i,t],k)=>el('button',{role:'tab','aria-selected':String(!k),onclick:e=>{tabs.forEach(([j])=>$(j).hidden=j!==i);document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b===e.currentTarget)));scrollTo(0,0)}},t)));
 let anchoV=ancho();addEventListener('resize',()=>{if(ancho()!==anchoV&&!enCampo()){anchoV=ancho();pinta()}});

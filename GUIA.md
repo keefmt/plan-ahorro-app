@@ -26,9 +26,24 @@ Las webs instaladas no pueden tener widget. Si lo quieres, usa la app:
 
 La app y la web guardan los datos por separado. Para pasarlos, descarga una copia en la web y cárgala en la app (apartado 7). Después usa solo una de las dos. Si desinstalas la app, se borran sus datos: guarda antes una copia.
 
-El APK publicado, la versión 1.0.3, conserva el diseño anterior: tiene las pestañas Resumen, Apuntar, Gastos, Datos y Seguimiento. Las cuentas y las copias son las mismas.
+Si ya la tenías, guarda una copia e instala la nueva encima, sin desinstalar la anterior. Así conservas tus datos.
 
 <img src="docs/capturas/widget.png" width="300" alt="Widget en tres tamaños con cifras inventadas">
+
+Hay otro widget, **Gráficos del mes**. Compara lo que llevas gastado con lo previsto y, si lo haces más alto, añade los seis últimos meses.
+
+<img src="docs/capturas/widget-graficos.png" width="300" alt="Widget de gráficos en tres tamaños con cifras inventadas">
+
+Al tocarlo se abre la pestaña **Gráficos**, que también está en la web y responde a cuatro preguntas:
+
+- **¿Voy bien este mes?** Lo gastado cada día frente a un reparto igual del presupuesto entre todos los días.
+- **¿En qué se me va el dinero?** Cada categoría frente a tu media de los tres últimos meses, hasta el mismo día.
+- **¿Gasto más o menos que antes?** Los seis últimos meses frente a tu presupuesto actual. El mes en curso sale más claro porque no ha acabado.
+- **¿Llegaré a tiempo?** Lo que apuntas en **Ahorro** frente a tu plan.
+
+Las tres primeras solo cuentan comida, transporte y ocio. Si empezaste a apuntar después del día 5, ese primer mes no se usa para comparar. Toca un gráfico para ver sus cifras.
+
+<img src="docs/capturas/graficos.png" width="260" alt="Pestaña Gráficos con cifras inventadas">
 
 ## 2. Rellena tus datos
 
@@ -83,6 +98,34 @@ Lo que queda del mes son tus gastos semanales y mensuales de comida, transporte 
 
 Para llegar antes en Android, mantén pulsado el icono de la app y elige **Añadir gasto**.
 
+### Importa los gastos con Claude
+
+Es una función en pruebas. Si usas la app de Claude, puede leer por ti las capturas o los extractos del banco. Se usa tu cuenta de Claude: el plan no se conecta a internet ni te pide claves.
+
+1. En **Gastos → Este mes**, toca **Analizar con Claude** y elige el mes.
+2. En la app de Android, toca **Elegir archivos** (capturas, PDF, CSV o Excel) y después **Abrir en Claude**. En la web, toca **Copiar petición** y adjunta tú los archivos en Claude.
+3. Si la petición no aparece escrita en Claude, pégala: ya está copiada. Envíala.
+4. Copia la respuesta entera, vuelve y toca **Pegar respuesta**. En la app de Android también puedes compartirla desde Claude con **Revisar gastos en Mi ahorro**.
+5. Revisa la lista. Toca un movimiento para corregirlo o poner **Mi parte**. Los ingresos, los posibles repetidos y lo que ya está en tu plan salen sin marcar.
+6. Toca **Guardar**. Para quitarlo todo, usa **Deshacer** o, más tarde, **Analizar con Claude → Deshacer importación**. Ahí quedan también las sugerencias, con su fecha.
+
+Los archivos salen de tu móvil y los recibe Anthropic. Antes, tapa o recorta los números de cuenta y de tarjeta. Claude puede equivocarse: comprueba los importes. Para leer Excel, Claude necesita tener activada la ejecución de código en sus ajustes; si no, usa un CSV.
+
+<img src="docs/capturas/analizar.png" width="260" alt="Lista de movimientos inventados para revisar antes de guardar">
+
+### Apunta desde los SMS del banco
+
+Solo en la app de Android, y todavía en pruebas. El mensaje no sale del móvil ni se guarda: solo el importe, el comercio y la fecha.
+
+1. En la app de mensajes, comparte el SMS con **Mi ahorro**. O cópialo y, en **Gastos → Este mes**, toca **Apuntar desde un SMS → Pegar SMS**.
+2. Revisa los datos. Si falta alguno, abre **El mensaje**, elige **Importe**, **Comercio** o **Fecha** y toca sus palabras.
+3. Activa **Recordar este formato** para que la app entienda los próximos SMS de ese banco. Puedes guardar los de varios.
+4. Toca **Guardar gasto**.
+
+Si parece un pago repetido, la app te avisa. No reconoce como gasto los códigos, ingresos, devoluciones, pagos denegados ni la publicidad. Los formatos no van en la copia de seguridad.
+
+<img src="docs/capturas/sms.png" width="260" alt="Gasto inventado leído de un SMS, listo para revisar">
+
 ## 6. Apunta cada mes lo que has ahorrado
 
 En **Ahorro**, escribe a fin de mes lo que has ahorrado de verdad. Pon 0 si no ahorraste nada. Con las flechas o tocando un mes de la lista puedes corregir otros.
@@ -123,6 +166,7 @@ El Excel y la web no se sincronizan. **Exportar a Excel (CSV)** saca tus gastos 
 |---|---|
 | Pone «Faltan datos» | Rellena el precio del piso en **Plan** y tus gastos en **Gastos → Presupuesto**. |
 | Un gasto va a otra categoría | Tócalo en **Gastos → Este mes** y cámbiala: lo recordará. |
+| No se importa la respuesta de Claude | El aviso dice qué falla. Copia la respuesta entera o pídele a Claude que la repita. |
 | Pone «Sin fecha» | El ahorro al mes está a 0. |
 | No aparece «Instalar» | Abre la página en Chrome, no dentro de otra app, y usa el menú ⋮. |
 | No ves la última versión | Cierra la app, conéctate a internet y vuelve a abrirla. |
