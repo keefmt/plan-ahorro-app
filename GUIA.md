@@ -21,14 +21,14 @@ Las webs instaladas no pueden tener widget. Si lo quieres, usa la app:
 
 1. Descarga [mi-ahorro.apk](https://github.com/keefmt/plan-ahorro-app/releases/latest/download/mi-ahorro.apk) en el móvil y ábrelo.
 2. Android avisará de que no viene de Play Store. Permite instalar apps desde el navegador y acepta.
-3. Mantén pulsada la pantalla de inicio, toca **Widgets** y busca **Mi ahorro**. Puedes cambiar su tamaño.
+3. Mantén pulsada la pantalla de inicio, toca **Widgets** y busca **Mi ahorro**. Puedes cambiar su tamaño: cuanto más grande, más categorías enseña, hasta doce. Salen primero las que tienen más presupuesto.
 4. Toca **+** en el widget para apuntar un gasto.
 
 La app y la web guardan los datos por separado. Para pasarlos, descarga una copia en la web y cárgala en la app (apartado 7). Después usa solo una de las dos. Si desinstalas la app, se borran sus datos: guarda antes una copia.
 
 Si ya la tenías, guarda una copia e instala la nueva encima, sin desinstalar la anterior. Así conservas tus datos.
 
-<img src="docs/capturas/widget.png" width="300" alt="Widget en tres tamaños con cifras inventadas">
+<img src="docs/capturas/widget.png" width="300" alt="Widget en varios tamaños con cifras inventadas">
 
 Hay otro widget, **Gráficos del mes**. Compara lo que llevas gastado con lo previsto y, si lo haces más alto, añade los seis últimos meses.
 
@@ -36,12 +36,12 @@ Hay otro widget, **Gráficos del mes**. Compara lo que llevas gastado con lo pre
 
 Al tocarlo se abre la pestaña **Gráficos**, que también está en la web y responde a cuatro preguntas:
 
-- **¿Voy bien este mes?** Lo gastado cada día frente a un reparto igual del presupuesto entre todos los días.
-- **¿En qué se me va el dinero?** Cada categoría frente a tu media de los tres últimos meses, hasta el mismo día.
+- **¿Voy bien este mes?** Lo gastado cada día frente a un reparto igual del presupuesto entre todos los días. El dibujo aparece a partir del día 4.
+- **¿En qué se me va el dinero?** Cada categoría frente a tu media de los tres últimos meses, hasta el mismo día. Si casi no tenías gasto en una, no se compara.
 - **¿Gasto más o menos que antes?** Los seis últimos meses frente a tu presupuesto actual. El mes en curso sale más claro porque no ha acabado.
 - **¿Llegaré a tiempo?** Lo que apuntas en **Ahorro** frente a tu plan.
 
-Las tres primeras solo cuentan comida, transporte y ocio. Si empezaste a apuntar después del día 5, ese primer mes no se usa para comparar. Toca un gráfico para ver sus cifras.
+El gasto del mes y la comparación entre meses incluyen los gastos fijos. La de categorías solo cuenta las del día a día (apartado 3). Si empezaste a apuntar después del día 5, ese primer mes no se usa para comparar. Toca un gráfico para ver sus cifras.
 
 <img src="docs/capturas/graficos.png" width="260" alt="Pestaña Gráficos con cifras inventadas">
 
@@ -71,7 +71,21 @@ En **Gastos → Presupuesto**:
 
 Las líneas se agrupan en día a día, fijos y de vez en cuando, cada grupo con su total.
 
-<img src="docs/capturas/presupuesto.png" width="260" alt="Presupuesto agrupado en día a día, fijos y de vez en cuando">
+Arriba, en **Tu presupuesto del mes**, pon tu sueldo y el **Presupuesto que me marco**: lo máximo que quieres gastar al mes, con el alquiler incluido. Verás dos barras, también en Inicio:
+
+- **Gasto estimado:** la suma de tus líneas semanales y mensuales.
+- **Gasto hecho:** lo que llevas gastado este mes.
+
+La barra entera es tu sueldo y la raya es tu presupuesto. Si dejas el presupuesto en 0, se usa el gasto estimado.
+
+Hay dieciséis categorías:
+
+- **Del día a día:** Comida, Restaurantes, Hogar, Coche, Parking, Transporte, Suministros, Gimnasio, Ocio, Libros, Ropa, Salud, Viajes y Otros.
+- **Fijas:** Vivienda y Suscripciones.
+
+Si vienes de una versión con cinco categorías, tus gastos y tu presupuesto se reparten solos según su nombre y el total no cambia. Una línea que mezcle dos cosas, como «Cine y cenas», va entera a una de ellas: divídela en dos para ver lo que queda en cada una.
+
+<img src="docs/capturas/presupuesto.png" width="260" alt="Presupuesto del mes con el sueldo, el presupuesto marcado y las barras de gasto estimado y gasto hecho">
 
 ## 4. Decide cuánto ahorrar
 
@@ -79,7 +93,7 @@ En **Plan**, cambia **Ahorro al mes** con los botones, con el deslizador o escri
 
 **Inicio** resume el plan: la fecha prevista, el camino hasta el piso, lo que queda del mes y el reparto de tus ingresos. La raya del camino marca el colchón. Si sale un aviso ámbar, con tus gastos no llegas a ese ahorro: bájalo o recorta gastos.
 
-<img src="docs/capturas/resumen.png" width="260" alt="Inicio con la fecha prevista, lo que queda del mes y el reparto">
+<img src="docs/capturas/resumen.png" width="260" alt="Inicio con la fecha prevista, lo que queda del mes y las barras de gasto estimado y gasto hecho">
 
 ## 5. Apunta lo que gastas cada día
 
@@ -92,17 +106,33 @@ En **Plan**, cambia **Ahorro al mes** con los botones, con el deslizador o escri
 
 Apunta solo tu parte. En **Gastos → Este mes** ves lo que queda en cada categoría y todos tus apuntes. Toca uno para cambiarlo o borrarlo.
 
-Lo que queda del mes son tus gastos semanales y mensuales de comida, transporte y ocio, menos lo apuntado en esas categorías. El alquiler, las suscripciones y los pagos trimestrales o anuales ya están en el plan, así que no hace falta apuntarlos.
+Lo que queda del mes es el presupuesto que te marcas menos lo gastado. El alquiler y las suscripciones se ponen solos el día 1 de cada mes, con el importe que tienen en Presupuesto: los verás debajo de tus apuntes, en **Automáticos**. Lo demás, como la luz o el gimnasio, lo apuntas cuando lo pagas.
+
+Si un gasto fijo cambia de importe, toca **+** junto a **Fijos**, en **Este mes** o en **Presupuesto**. Escribe lo que pagas tú y elige si vale solo para ese mes o desde ese mes en adelante; los meses anteriores no cambian. Ahí también puedes añadir otro gasto fijo.
+
+<img src="docs/capturas/fijos.png" width="260" alt="Hoja para cambiar los gastos fijos solo un mes o desde ese mes">
+
+Si apuntas un gasto fijo, no suma dos veces. Si pagas más de lo previsto o no lo tenías en Presupuesto, la diferencia resta de lo que te queda. Los pagos trimestrales o anuales de esas categorías fijas están apartados en el plan: si los apuntas, salen aparte y lo que te queda no cambia.
 
 <img src="docs/capturas/gastos.png" width="260" alt="Gastos del mes con lo que queda en cada categoría">
 
 Para llegar antes en Android, mantén pulsado el icono de la app y elige **Añadir gasto**.
 
+### Reclasifica los gastos
+
+En **Gastos → Este mes**, debajo de los apuntes, toca **Reclasificar gastos**. Repasa todos los meses, no solo el que ves, y nada cambia hasta que tocas **Aplicar**:
+
+1. **¿Dónde van estos?** Son los gastos que la app no conoce. Elige su categoría y la recordará. Los que dejes sin elegir te los volverá a preguntar.
+2. **Cambios que propongo.** Gastos que ahora irían a otra categoría, por ejemplo tras una actualización con categorías nuevas. Lo que desmarques se queda donde está.
+3. **Líneas del presupuesto.** Salen sin marcar. Muévelas si quieres que el presupuesto acompañe a los gastos.
+
+Para cambiar qué entra en cada categoría, toca **Palabras de cada categoría**: añade o quita palabras y después **Repasar mis gastos**. Si te equivocas al aplicar, usa **Deshacer**.
+
 ### Importa los gastos con Claude
 
 Es una función en pruebas. Si usas la app de Claude, puede leer por ti las capturas o los extractos del banco. Se usa tu cuenta de Claude: el plan no se conecta a internet ni te pide claves.
 
-1. En **Gastos → Este mes**, toca **Analizar con Claude** y elige el mes.
+1. En **Gastos → Este mes**, debajo de los apuntes, toca **Analizar con Claude** y elige el mes.
 2. En la app de Android, toca **Elegir archivos** (capturas, PDF, CSV o Excel) y después **Abrir en Claude**. En la web, toca **Copiar petición** y adjunta tú los archivos en Claude.
 3. Si la petición no aparece escrita en Claude, pégala: ya está copiada. Envíala.
 4. Copia la respuesta entera, vuelve y toca **Pegar respuesta**. En la app de Android también puedes compartirla desde Claude con **Revisar gastos en Mi ahorro**.
@@ -165,7 +195,7 @@ El Excel y la web no se sincronizan. **Exportar a Excel (CSV)** saca tus gastos 
 | Qué ocurre | Qué hacer |
 |---|---|
 | Pone «Faltan datos» | Rellena el precio del piso en **Plan** y tus gastos en **Gastos → Presupuesto**. |
-| Un gasto va a otra categoría | Tócalo en **Gastos → Este mes** y cámbiala: lo recordará. |
+| Un gasto va a otra categoría | Tócalo en **Gastos → Este mes** y cámbiala: lo recordará. Para varios a la vez, usa **Reclasificar gastos**. |
 | No se importa la respuesta de Claude | El aviso dice qué falla. Copia la respuesta entera o pídele a Claude que la repita. |
 | Pone «Sin fecha» | El ahorro al mes está a 0. |
 | No aparece «Instalar» | Abre la página en Chrome, no dentro de otra app, y usa el menú ⋮. |

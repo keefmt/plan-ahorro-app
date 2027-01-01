@@ -25,6 +25,8 @@ Muestra en la pantalla de inicio lo que te queda del mes y un botón para apunta
 - **Saber cuándo llegas.** Pon el precio del piso, tus ingresos y tu presupuesto, y verás la fecha prevista. Si cambias el ahorro al mes, se recalcula al momento.
 - **Apuntar un gasto en segundos.** Escribe, por ejemplo, `12,50 café`: la categoría se marca sola y, si la corriges, la recuerda.
 - **Ver lo que te queda del mes**, en total y por categoría, en la app y en el widget.
+- **Comparar el gasto estimado y el gasto hecho** con tu sueldo y con el presupuesto que te marcas.
+- **No apuntar el alquiler ni las suscripciones.** Se ponen solos cada mes y puedes cambiar su importe cuando varíe.
 - **Comparar lo ahorrado con lo previsto**, mes a mes.
 - **Entender tus gastos con cuatro gráficos**: si vas bien este mes, en qué se va el dinero, si gastas más que antes y si llegarás a tiempo. En Android, también en un widget.
 - **Importar gastos con Claude** a partir de capturas o extractos del banco. Es una función [en pruebas](#analizar-con-claude).
@@ -34,7 +36,7 @@ Muestra en la pantalla de inicio lo que te queda del mes y un botón para apunta
 ## Primeros pasos
 
 1. En **Plan → Tus datos**, escribe el precio del piso, qué parte pagas, tus ingresos y lo que ya tienes ahorrado.
-2. En **Gastos → Presupuesto**, revisa tus gastos habituales y cada cuánto los pagas.
+2. En **Gastos → Presupuesto**, marca cuánto quieres gastar al mes y revisa tus gastos habituales.
 3. En **Plan**, ajusta el **Ahorro al mes** hasta que te convenzan la fecha y el margen.
 4. Durante el mes, toca **Apuntar gasto** cada vez que gastes. A fin de mes, escribe en **Ahorro** lo que has ahorrado de verdad.
 
@@ -46,11 +48,11 @@ Las cifras son inventadas.
 
 | Inicio | Gastos | Apuntar |
 |---|---|---|
-| <img src="docs/capturas/resumen.png" width="240" alt="Inicio con la fecha prevista, lo que queda del mes y el reparto"> | <img src="docs/capturas/gastos.png" width="240" alt="Lo que queda en cada categoría y los gastos apuntados"> | <img src="docs/capturas/apuntar.png" width="240" alt="Hoja para apuntar un gasto con la categoría ya marcada"> |
+| <img src="docs/capturas/resumen.png" width="240" alt="Inicio con la fecha prevista, lo que queda del mes y las barras de gasto estimado y gasto hecho"> | <img src="docs/capturas/gastos.png" width="240" alt="Lo que queda en cada categoría y los gastos apuntados"> | <img src="docs/capturas/apuntar.png" width="240" alt="Hoja para apuntar un gasto con la categoría ya marcada"> |
 
 | Gráficos | Presupuesto |
 |---|---|
-| <img src="docs/capturas/graficos.png" width="240" alt="Gráficos con lo gastado frente a lo previsto y cada categoría frente a lo normal"> | <img src="docs/capturas/presupuesto.png" width="240" alt="Presupuesto agrupado en día a día, fijos y de vez en cuando"> |
+| <img src="docs/capturas/graficos.png" width="240" alt="Gráficos con lo gastado frente a lo previsto y cada categoría frente a lo normal"> | <img src="docs/capturas/presupuesto.png" width="240" alt="Presupuesto del mes con el sueldo, el presupuesto marcado y las barras de gasto estimado y gasto hecho"> |
 
 | Ahorro | Plan | Plan para dos |
 |---|---|---|
@@ -89,7 +91,7 @@ Hay otro APK que lee solo los mensajes nuevos de los remitentes elegidos. No est
 
 - **Lo que necesitas** es el colchón para imprevistos, tu parte de la entrada y los impuestos y gastos de la compra.
 - **La fecha prevista** sale de lo que ya tienes y del ahorro al mes. Primero se llena el colchón y después se ahorra para el piso.
-- **Lo que queda del mes** es tu presupuesto semanal y mensual de comida, transporte y ocio, menos lo apuntado en esas categorías. El alquiler y las suscripciones ya están en el plan.
+- **Lo que queda del mes** es el presupuesto que te marcas menos lo gastado. Si no te marcas ninguno, se usa el gasto estimado: todo lo semanal y mensual. El alquiler y las suscripciones se dan por pagados desde el día 1, aunque no los apuntes.
 
 La entrada (20 %), los impuestos y gastos (10 %) y el colchón (3 meses) son valores orientativos. Cámbialos en **Plan → Supuestos del cálculo**. No se incluyen intereses y el resultado no es asesoramiento financiero.
 
